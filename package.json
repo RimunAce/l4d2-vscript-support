@@ -1,0 +1,209 @@
+{
+  "name": "l4d2-vscript-support",
+  "displayName": "L4D2 VScript Support",
+  "description": "Language server for Left 4 Dead 2 VScript (Squirrel): completions, hover, diagnostics, go to definition, and the full L4D2 script API.",
+  "version": "0.1.0",
+  "publisher": "RimunAce",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Linters"
+  ],
+  "keywords": [
+    "l4d2",
+    "left 4 dead 2",
+    "vscript",
+    "squirrel",
+    "source engine",
+    "nut"
+  ],
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RimunAce/l4d2-vscript-support"
+  },
+  "bugs": {
+    "url": "https://github.com/RimunAce/l4d2-vscript-support/issues"
+  },
+  "homepage": "https://github.com/RimunAce/l4d2-vscript-support",
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "workspaceContains:**/*.nut"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "l4d2-vscript",
+        "aliases": [
+          "L4D2 VScript",
+          "Squirrel (L4D2)",
+          "l4d2-vscript"
+        ],
+        "extensions": [
+          ".nut",
+          ".gnut"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./images/file-icon.svg",
+          "dark": "./images/file-icon.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "l4d2-vscript",
+        "scopeName": "source.squirrel.l4d2",
+        "path": "./syntaxes/l4d2-vscript.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "l4d2-vscript",
+        "path": "./snippets/l4d2-vscript.code-snippets"
+      }
+    ],
+    "semanticTokenScopes": [
+      {
+        "language": "l4d2-vscript",
+        "scopes": {
+          "engineFunction": [
+            "support.function.builtin.squirrel"
+          ],
+          "engineClass": [
+            "support.class.builtin.squirrel"
+          ],
+          "engineConstant": [
+            "support.constant.builtin.squirrel"
+          ],
+          "hook": [
+            "entity.name.function.hook.squirrel"
+          ]
+        }
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "L4D2 VScript",
+      "properties": {
+        "l4d2VScript.diagnostics.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable diagnostics (syntax errors, semantic warnings)."
+        },
+        "l4d2VScript.diagnostics.unusedLocals": {
+          "type": "boolean",
+          "default": true,
+          "description": "Report local variables and parameters that are declared but never read."
+        },
+        "l4d2VScript.diagnostics.unreachableCode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Report statements that can never be executed."
+        },
+        "l4d2VScript.diagnostics.undefinedGlobals": {
+          "type": "boolean",
+          "default": true,
+          "description": "Report identifiers that resolve to neither a local, a workspace symbol, nor a known L4D2 engine symbol."
+        },
+        "l4d2VScript.diagnostics.argumentCount": {
+          "type": "boolean",
+          "default": true,
+          "description": "Report calls to known engine functions made with the wrong number of arguments."
+        },
+        "l4d2VScript.diagnostics.deprecatedAndBuggy": {
+          "type": "boolean",
+          "default": true,
+          "description": "Report engine functions the Valve Developer Community documents as broken in L4D2, and symbols that only exist in other Source VScript branches (EntFireByHandle, Constants.*, vargc)."
+        },
+        "l4d2VScript.inlayHints.parameterNames": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show parameter name hints at call sites."
+        },
+        "l4d2VScript.inlayHints.parameterTypes": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show parameter type hints at call sites instead of names."
+        },
+        "l4d2VScript.completion.stringLiterals": {
+          "type": "boolean",
+          "default": true,
+          "description": "Suggest L4D2 string literals (game events, netprops, entity classnames, DirectorOptions keys, model and sound names) inside string arguments."
+        },
+        "l4d2VScript.workspace.scriptRoots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "scripts/vscripts"
+          ],
+          "description": "Folders, relative to each workspace folder, that act as the root for IncludeScript()/DoIncludeScript() path resolution."
+        },
+        "l4d2VScript.workspace.maxFiles": {
+          "type": "number",
+          "default": 3000,
+          "description": "Maximum number of .nut files to index per workspace folder."
+        },
+        "l4d2VScript.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Trace the communication between VS Code and the L4D2 VScript language server."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "l4d2VScript.restartServer",
+        "title": "Restart Language Server",
+        "category": "L4D2 VScript"
+      },
+      {
+        "command": "l4d2VScript.showApiStats",
+        "title": "Show Engine API Statistics",
+        "category": "L4D2 VScript"
+      }
+    ],
+    "configurationDefaults": {
+      "[l4d2-vscript]": {
+        "editor.wordBasedSuggestions": "off",
+        "editor.suggest.snippetsPreventQuickSuggestions": false
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.mjs --production",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "generate": "node tools/generate-api.mjs && node tools/generate-l4d2-data.mjs && node tools/generate-grammar.mjs && node tools/generate-icon.mjs",
+    "test": "node esbuild.mjs && node --test tests/language.test.mjs tests/features.test.mjs",
+    "check-corpus": "node tools/check-corpus.mjs",
+    "check-diagnostics": "node tools/check-diagnostics.mjs",
+    "smoke": "node esbuild.mjs && node tools/smoke-server.mjs",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.3.2",
+    "esbuild": "^0.25.4",
+    "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1",
+    "vscode-languageserver": "^9.0.1",
+    "vscode-languageserver-textdocument": "^1.0.12",
+    "vscode-uri": "^3.1.0"
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "Game event hook": {
+    "prefix": "onevent",
+    "body": [
+      "function OnGameEvent_${1:player_death}(params)",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "Handle an L4D2 game event. Requires __CollectEventCallbacks on the enclosing scope."
+  },
+  "Register event callbacks": {
+    "prefix": "collectevents",
+    "body": [
+      "__CollectEventCallbacks(this, \"OnGameEvent_\", \"GameEventCallbacks\", RegisterScriptGameEventListener);"
+    ],
+    "description": "Register every OnGameEvent_* function in this scope with the engine."
+  },
+  "Mode script skeleton": {
+    "prefix": "modescript",
+    "body": [
+      "// ${1:mymode}.nut - mode script, loaded once when the mode starts.",
+      "",
+      "Msg(\"[${1:mymode}] loaded\\n\");",
+      "",
+      "MutationOptions <-",
+      "{",
+      "\tcm_AllowSurvivorRescue = false",
+      "\tcm_ShouldHurry = 1",
+      "}",
+      "",
+      "SessionOptions <-",
+      "{",
+      "\t$0",
+      "}",
+      "",
+      "function OnGameplayStart()",
+      "{",
+      "}",
+      "",
+      "__CollectEventCallbacks(this, \"OnGameEvent_\", \"GameEventCallbacks\", RegisterScriptGameEventListener);"
+    ],
+    "description": "Skeleton for a scripted mode or mutation."
+  },
+  "Map script skeleton": {
+    "prefix": "mapscript",
+    "body": [
+      "// ${1:mapname}.nut - map script, run by the map's logic_script entity.",
+      "",
+      "DirectorOptions <-",
+      "{",
+      "\t$0",
+      "}",
+      "",
+      "function Update()",
+      "{",
+      "}"
+    ],
+    "description": "Skeleton for a map or director script."
+  },
+  "DirectorOptions table": {
+    "prefix": "diroptions",
+    "body": [
+      "DirectorOptions <-",
+      "{",
+      "\tCommonLimit = ${1:30}",
+      "\tMaxSpecials = ${2:4}",
+      "\tMobSpawnMinTime = ${3:60}",
+      "\tMobSpawnMaxTime = ${4:90}",
+      "\t$0",
+      "}"
+    ],
+    "description": "A DirectorOptions table with the most common keys."
+  },
+  "Session options": {
+    "prefix": "sessionoptions",
+    "body": [
+      "SessionOptions <-",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "SessionOptions table (influences the Director from a mode script)."
+  },
+  "Iterate all players": {
+    "prefix": "forplayers",
+    "body": [
+      "local ${1:player} = null;",
+      "while ((${1:player} = Entities.FindByClassname(${1:player}, \"player\")) != null)",
+      "{",
+      "\tif (!${1:player}.IsValid() || !${1:player}.IsSurvivor())",
+      "\t\tcontinue;",
+      "",
+      "\t$0",
+      "}"
+    ],
+    "description": "Loop over every player entity."
+  },
+  "Iterate entities by classname": {
+    "prefix": "forents",
+    "body": [
+      "local ${1:ent} = null;",
+      "while ((${1:ent} = Entities.FindByClassname(${1:ent}, \"${2:infected}\")) != null)",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "Loop over every entity with a given classname."
+  },
+  "Iterate entities in radius": {
+    "prefix": "forentsradius",
+    "body": [
+      "local ${1:ent} = null;",
+      "while ((${1:ent} = Entities.FindByClassnameWithin(${1:ent}, \"${2:infected}\", ${3:origin}, ${4:256})) != null)",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "Loop over every entity of a class inside a radius."
+  },
+  "Spawn entity from table": {
+    "prefix": "spawnent",
+    "body": [
+      "SpawnEntityFromTable(\"${1:prop_dynamic}\",",
+      "{",
+      "\torigin = ${2:Vector(0, 0, 0)}",
+      "\tangles = \"0 0 0\"",
+      "\tmodel = \"${3:models/props_junk/gascan001a.mdl}\"",
+      "\t$0",
+      "});"
+    ],
+    "description": "Spawn an entity with keyvalues."
+  },
+  "Entity output connection": {
+    "prefix": "connectoutput",
+    "body": [
+      "${1:entity}.ValidateScriptScope();",
+      "${1:entity}.GetScriptScope().${2:OnUser1} <- function()",
+      "{",
+      "\t$0",
+      "}",
+      "${1:entity}.ConnectOutput(\"${3:OnUser1}\", \"${2:OnUser1}\");"
+    ],
+    "description": "Attach a script function to an entity output."
+  },
+  "Damage hook": {
+    "prefix": "allowtakedamage",
+    "body": [
+      "function AllowTakeDamage(damageTable)",
+      "{",
+      "\tlocal victim = damageTable.Victim;",
+      "\tlocal attacker = damageTable.Attacker;",
+      "\tlocal damage = damageTable.DamageDone;",
+      "",
+      "\t$0",
+      "\treturn true;",
+      "}"
+    ],
+    "description": "Intercept damage. Return false to block it."
+  },
+  "Chat interception": {
+    "prefix": "interceptchat",
+    "body": [
+      "function InterceptChat(message, speaker)",
+      "{",
+      "\t$0",
+      "\treturn false;",
+      "}"
+    ],
+    "description": "Intercept chat messages. Return true to suppress the message."
+  },
+  "Console command hook": {
+    "prefix": "userconsolecommand",
+    "body": [
+      "function UserConsoleCommand(playerScript, arg)",
+      "{",
+      "\tswitch (arg)",
+      "\t{",
+      "\t\tcase \"${1:mycommand}\":",
+      "\t\t\t$0",
+      "\t\t\tbreak;",
+      "\t}",
+      "}"
+    ],
+    "description": "Handle 'script_execute'-style console commands sent with the ScriptCommand cvar."
+  },
+  "Update loop": {
+    "prefix": "update",
+    "body": [
+      "function Update()",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "Called once per second by scriptedmode."
+  },
+  "Delayed call": {
+    "prefix": "delaycall",
+    "body": [
+      "EntFire(\"${1:!self}\", \"RunScriptCode\", \"${2:MyFunction()}\", ${3:1.0});"
+    ],
+    "description": "Run script code after a delay using an entity I/O event."
+  },
+  "Timer entity": {
+    "prefix": "timer",
+    "body": [
+      "local ${1:timer} = SpawnEntityFromTable(\"logic_timer\",",
+      "{",
+      "\ttargetname = \"${2:my_timer}\"",
+      "\tRefireTime = ${3:1.0}",
+      "\tStartDisabled = 0",
+      "});",
+      "${1:timer}.ValidateScriptScope();",
+      "${1:timer}.GetScriptScope().OnTimer <- function()",
+      "{",
+      "\t$0",
+      "}",
+      "${1:timer}.ConnectOutput(\"OnTimer\", \"OnTimer\");"
+    ],
+    "description": "Create a logic_timer driving a script callback."
+  },
+  "Read a network property": {
+    "prefix": "getprop",
+    "body": [
+      "NetProps.GetProp${1|Int,Float,String,Vector,Entity,Bool|}(${2:entity}, \"${3:m_iHealth}\")"
+    ],
+    "description": "Read a network property from an entity."
+  },
+  "Write a network property": {
+    "prefix": "setprop",
+    "body": [
+      "NetProps.SetProp${1|Int,Float,String,Vector,Entity,Bool|}(${2:entity}, \"${3:m_iHealth}\", ${4:100});"
+    ],
+    "description": "Write a network property on an entity."
+  },
+  "Include a script": {
+    "prefix": "include",
+    "body": [
+      "IncludeScript(\"${1:path/to/script}\", this);"
+    ],
+    "description": "Compile and run another script file into a scope."
+  },
+  "Documentation comment": {
+    "prefix": "doc",
+    "body": [
+      "/**",
+      " * ${1:Description}",
+      " *",
+      " * @param {${2:type}} ${3:name} ${4:description}",
+      " * @returns {${5:type}} ${6:description}",
+      " */"
+    ],
+    "description": "Documentation comment understood by the language server."
+  },
+  "Class declaration": {
+    "prefix": "class",
+    "body": [
+      "class ${1:MyClass}",
+      "{",
+      "\tconstructor(${2:})",
+      "\t{",
+      "\t\t$0",
+      "\t}",
+      "}"
+    ],
+    "description": "Squirrel class with a constructor."
+  },
+  "Precache assets": {
+    "prefix": "precache",
+    "body": [
+      "function Precache()",
+      "{",
+      "\tself.PrecacheModel(\"${1:models/props/cs_office/vending_machine.mdl}\");",
+      "\tself.PrecacheScriptSound(\"${2:Hunter.Pounce}\");",
+      "\t$0",
+      "}"
+    ],
+    "description": "Precache models and sounds from an entity script."
+  }
+}

@@ -1,0 +1,24 @@
+# Build output
+node_modules/
+dist/
+*.vsix
+*.tsbuildinfo
+out/
+
+# Test fixtures downloaded for local corpus/regression checks — third-party
+# code with unclear licensing, not meant to be redistributed from this repo.
+corpus/
+research/
+
+# Editor / OS
+.vscode-test/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Env
+.env
+.env.local

@@ -1,0 +1,580 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "L4D2 VScript",
+  "scopeName": "source.squirrel.l4d2",
+  "fileTypes": [
+    "nut",
+    "gnut"
+  ],
+  "patterns": [
+    {
+      "include": "#statement"
+    }
+  ],
+  "repository": {
+    "statement": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#class-declaration"
+        },
+        {
+          "include": "#enum-declaration"
+        },
+        {
+          "include": "#function-declaration"
+        },
+        {
+          "include": "#constructor-declaration"
+        },
+        {
+          "include": "#hook-declaration"
+        },
+        {
+          "include": "#game-event-hook"
+        },
+        {
+          "include": "#keyword"
+        },
+        {
+          "include": "#include-call"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#engine-symbol"
+        },
+        {
+          "include": "#function-call"
+        },
+        {
+          "include": "#property-access"
+        },
+        {
+          "include": "#operator"
+        },
+        {
+          "include": "#punctuation"
+        },
+        {
+          "include": "#identifier"
+        }
+      ]
+    },
+    "comment": {
+      "patterns": [
+        {
+          "name": "comment.block.documentation.squirrel",
+          "begin": "/\\*\\*(?!/)",
+          "end": "\\*/",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.squirrel"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.squirrel"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#docblock"
+            }
+          ]
+        },
+        {
+          "name": "comment.block.squirrel",
+          "begin": "/\\*",
+          "end": "\\*/",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.squirrel"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.squirrel"
+            }
+          }
+        },
+        {
+          "name": "comment.line.double-slash.squirrel",
+          "begin": "//",
+          "end": "$",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.squirrel"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comment-tag"
+            }
+          ]
+        },
+        {
+          "name": "comment.line.number-sign.squirrel",
+          "begin": "#(?!\\{)",
+          "end": "$",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.squirrel"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comment-tag"
+            }
+          ]
+        }
+      ]
+    },
+    "comment-tag": {
+      "match": "\\b(TODO|FIXME|HACK|NOTE|XXX|BUG)\\b:?",
+      "name": "keyword.other.comment-tag.squirrel"
+    },
+    "docblock": {
+      "patterns": [
+        {
+          "match": "(@(?:param|arg|argument))\\s+(?:\\{([^}]*)\\}\\s+)?([A-Za-z_]\\w*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.class.squirrel"
+            },
+            "2": {
+              "name": "entity.name.type.squirrel"
+            },
+            "3": {
+              "name": "variable.parameter.squirrel"
+            }
+          }
+        },
+        {
+          "match": "(@(?:returns?|type|var|const|enum|throws?))\\s+(?:\\{([^}]*)\\}|([A-Za-z_][\\w.]*))?",
+          "captures": {
+            "1": {
+              "name": "storage.type.class.squirrel"
+            },
+            "2": {
+              "name": "entity.name.type.squirrel"
+            },
+            "3": {
+              "name": "entity.name.type.squirrel"
+            }
+          }
+        },
+        {
+          "match": "@[A-Za-z]+",
+          "name": "storage.type.class.squirrel"
+        },
+        {
+          "include": "#comment-tag"
+        }
+      ]
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "name": "keyword.control.squirrel",
+          "match": "\\b(if|else|while|do|for|foreach|in|switch|case|default|break|continue|return|yield|resume|throw|try|catch)\\b"
+        },
+        {
+          "name": "keyword.other.squirrel",
+          "match": "\\b(delete|typeof|instanceof|clone)\\b"
+        },
+        {
+          "name": "storage.type.squirrel",
+          "match": "\\b(local|const|function|class|enum|extends|constructor)\\b"
+        },
+        {
+          "name": "storage.modifier.squirrel",
+          "match": "\\b(static)\\b"
+        },
+        {
+          "name": "constant.language.squirrel",
+          "match": "\\b(true|false|null)\\b"
+        },
+        {
+          "name": "variable.language.squirrel",
+          "match": "\\b(this|base|self|activator|caller|vargv|vargc)\\b"
+        },
+        {
+          "name": "support.constant.preprocessor.squirrel",
+          "match": "\\b(__LINE__|__FILE__)\\b"
+        }
+      ]
+    },
+    "class-declaration": {
+      "match": "\\b(class)\\s+([A-Za-z_][\\w:.]*)(?:\\s+(extends)\\s+([A-Za-z_][\\w:.]*))?",
+      "captures": {
+        "1": {
+          "name": "storage.type.class.squirrel"
+        },
+        "2": {
+          "name": "entity.name.type.class.squirrel"
+        },
+        "3": {
+          "name": "storage.modifier.extends.squirrel"
+        },
+        "4": {
+          "name": "entity.other.inherited-class.squirrel"
+        }
+      }
+    },
+    "enum-declaration": {
+      "match": "\\b(enum)\\s+([A-Za-z_]\\w*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.enum.squirrel"
+        },
+        "2": {
+          "name": "entity.name.type.enum.squirrel"
+        }
+      }
+    },
+    "constructor-declaration": {
+      "match": "\\b(constructor)\\s*(?=\\()",
+      "captures": {
+        "1": {
+          "name": "storage.type.constructor.squirrel"
+        }
+      }
+    },
+    "function-declaration": {
+      "begin": "\\b(function)\\s+(?:([A-Za-z_]\\w*)\\s*(::|\\.)\\s*)?([A-Za-z_]\\w*)?\\s*(\\()",
+      "end": "\\)",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.function.squirrel"
+        },
+        "2": {
+          "name": "entity.name.type.squirrel"
+        },
+        "3": {
+          "name": "punctuation.accessor.squirrel"
+        },
+        "4": {
+          "name": "entity.name.function.squirrel"
+        },
+        "5": {
+          "name": "punctuation.definition.parameters.begin.squirrel"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.parameters.end.squirrel"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#parameter-list"
+        }
+      ]
+    },
+    "hook-declaration": {
+      "match": "\\b(function)\\s+(UserConsoleCommand|OnGameplayStart|AllowTakeDamage|CanPickupObject|InterceptChat|SetupModeHUD|OnPostSpawn|OnShutdown|OnActivate|DebugTick|AllowBash|EndScript|InputKill|BotQuery|Precache|MapInit|Update|Think)\\b",
+      "captures": {
+        "1": {
+          "name": "storage.type.function.squirrel"
+        },
+        "2": {
+          "name": "entity.name.function.hook.squirrel"
+        }
+      }
+    },
+    "game-event-hook": {
+      "match": "\\b(function\\s+)?((?:OnGameEvent|OnScriptEvent)_[a-z0-9_]+)\\b",
+      "captures": {
+        "1": {
+          "name": "storage.type.function.squirrel"
+        },
+        "2": {
+          "name": "entity.name.function.hook.squirrel"
+        }
+      }
+    },
+    "parameter-list": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "match": "\\.\\.\\.",
+          "name": "keyword.operator.variadic.squirrel"
+        },
+        {
+          "match": "([A-Za-z_]\\w*)\\s*(?=[,)=])",
+          "captures": {
+            "1": {
+              "name": "variable.parameter.squirrel"
+            }
+          }
+        },
+        {
+          "include": "#operator"
+        },
+        {
+          "include": "#identifier"
+        }
+      ]
+    },
+    "include-call": {
+      "begin": "\\b(IncludeScript|DoIncludeScript|DoEntFire|EntFire)\\s*(\\()",
+      "end": "\\)",
+      "beginCaptures": {
+        "1": {
+          "name": "support.function.builtin.squirrel"
+        },
+        "2": {
+          "name": "punctuation.definition.arguments.begin.squirrel"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.arguments.end.squirrel"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#statement"
+        }
+      ]
+    },
+    "string": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.raw.squirrel",
+          "begin": "@\"",
+          "end": "\"(?!\")",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.squirrel"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.squirrel"
+            }
+          },
+          "patterns": [
+            {
+              "match": "\"\"",
+              "name": "constant.character.escape.squirrel"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.double.squirrel",
+          "begin": "\"",
+          "end": "\"",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.squirrel"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.squirrel"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#string-escape"
+            },
+            {
+              "include": "#format-specifier"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.squirrel",
+          "begin": "'",
+          "end": "'",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.squirrel"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.squirrel"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#string-escape"
+            }
+          ]
+        }
+      ]
+    },
+    "string-escape": {
+      "patterns": [
+        {
+          "name": "constant.character.escape.squirrel",
+          "match": "\\\\(?:x[0-9A-Fa-f]{1,4}|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{8}|[abfnrtv\\\\\"'0])"
+        },
+        {
+          "name": "invalid.illegal.unknown-escape.squirrel",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "format-specifier": {
+      "name": "constant.other.placeholder.squirrel",
+      "match": "%[-+ #0]*[0-9*]*(?:\\.[0-9*]+)?(?:hh|h|ll|l|L)?[diouxXeEfgGcsp%]"
+    },
+    "number": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.squirrel",
+          "match": "\\b0[xX][0-9a-fA-F]+\\b"
+        },
+        {
+          "name": "constant.numeric.float.squirrel",
+          "match": "\\b\\d+\\.\\d*(?:[eE][-+]?\\d+)?\\b|\\.\\d+(?:[eE][-+]?\\d+)?\\b|\\b\\d+[eE][-+]?\\d+\\b"
+        },
+        {
+          "name": "constant.numeric.octal.squirrel",
+          "match": "\\b0[0-7]+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.squirrel",
+          "match": "\\b\\d+\\b"
+        }
+      ]
+    },
+    "engine-symbol": {
+      "patterns": [
+        {
+          "name": "support.constant.builtin.squirrel",
+          "match": "\\b(?:SPAWN_SPECIALS_IN_FRONT_OF_SURVIVORS|INFECTED_FLAG_CANT_HEAR_SURVIVORS|INFECTED_FLAG_CANT_FEEL_SURVIVORS|INFECTED_FLAG_CANT_SEE_SURVIVORS|SCRIPT_SHUTDOWN_LEVEL_TRANSITION|FINALE_GAUNTLET_HORDE_BONUSTIME|FINALE_GAUNTLET_BOSS_INCOMING|SCRIPT_SHUTDOWN_ROUND_RESTART|SPAWN_FAR_AWAY_FROM_SURVIVORS|SPAWN_VERSUS_FINALE_DISTANCE|SPAWN_IN_FRONT_OF_SURVIVORS|TRACE_MASK_VISIBLE_AND_NPCS|SCRIPTED_SPAWN_BATTLEFIELD|SCRIPTED_SPAWN_POSITIONAL|SCRIPT_SHUTDOWN_TEAM_SWAP|SCRIPT_SHUTDOWN_EXIT_GAME|SCRIPTED_SPAWN_SURVIVORS|HUD_FLAG_COUNTDOWN_WARN|HUD_FLAG_TEAM_SURVIVORS|SPAWN_SPECIALS_ANYWHERE|TRACE_MASK_PLAYER_SOLID|UPGRADE_INCENDIARY_AMMO|FINALE_CUSTOM_SCRIPTED|FINALE_CUSTOM_CLEAROUT|FINALE_GAUNTLET_ESCAPE|HUD_FLAG_ALLOWNEGTIMER|HUD_FLAG_TEAM_INFECTED|SCRIPT_SHUTDOWN_MANUAL|SPAWN_BEHIND_SURVIVORS|UPGRADE_EXPLOSIVE_AMMO|FINALE_HORDE_ATTACK_1|FINALE_HORDE_ATTACK_2|FINALE_GAUNTLET_START|FINALE_GAUNTLET_HORDE|HUD_FLAG_ALIGN_CENTER|HUD_SPECIAL_ROUNDTIME|SCRIPTED_SPAWN_FINALE|SPAWN_ABOVE_SURVIVORS|FINALE_HALFTIME_BOSS|FINALE_GAUNTLET_BOSS|HUD_FLAG_ALIGN_RIGHT|HUD_SPECIAL_COOLDOWN|HUD_SPECIAL_MODENAME|SPAWN_NEAR_IT_VICTIM|TRACE_MASK_NPC_SOLID|ALLOW_BASH_PUSHONLY|FINALE_HORDE_ESCAPE|FINALE_CUSTOM_PANIC|FINALE_CUSTOM_DELAY|HUD_FLAG_ALIGN_LEFT|HUD_FLAG_NOTVISIBLE|HUD_SPECIAL_MAPNAME|SPAWN_NO_PREFERENCE|SPAWN_NEAR_POSITION|UPGRADE_LASER_SIGHT|BOT_QUERY_NOTARGET|FINALE_CUSTOM_TANK|HUD_FLAG_TEAM_MASK|HUD_SPECIAL_TIMER0|HUD_SPECIAL_TIMER1|HUD_SPECIAL_TIMER2|HUD_SPECIAL_TIMER3|SPAWN_LARGE_VOLUME|HUD_FLAG_SHOW_TIME|DMG_BLAST_SURFACE|FINALE_GAUNTLET_1|FINALE_GAUNTLET_2|FINALE_FINAL_BOSS|SPAWN_BATTLEFIELD|TRACE_MASK_VISION|ZSPAWN_WITCHBRIDE|HUD_FLAG_POSTSTR|HUD_FLAG_AS_TIME|HUD_PRINTCONSOLE|SPAWN_POSITIONAL|_versionnumber_|ALLOW_BASH_NONE|BOT_CMD_RETREAT|HUD_FLAG_PRESTR|HUD_SCORE_TITLE|HUD_PRINTNOTIFY|HUD_PRINTCENTER|SPAWN_SURVIVORS|TRACE_MASK_SHOT|TIMER_COUNTDOWN|ALLOW_BASH_ALL|BOT_CMD_ATTACK|HUD_FLAG_BLINK|SPAWN_ANYWHERE|STAGE_CLEAROUT|TRACE_MASK_ALL|ZOMBIE_SPITTER|ZOMBIE_CHARGER|BOT_CANT_HEAR|BOT_CANT_FEEL|BOT_CMD_RESET|HUD_FLAG_BEEP|HUD_FLAG_NOBG|HUD_RIGHT_TOP|HUD_RIGHT_BOT|HUD_FAR_RIGHT|HUD_PRINTTALK|STAGE_RESULTS|TIMER_DISABLE|TIMER_COUNTUP|ZOMBIE_NORMAL|ZOMBIE_SMOKER|ZOMBIE_BOOMER|ZOMBIE_HUNTER|ZOMBIE_JOCKEY|ZSPAWN_MUDMEN|BOT_CANT_SEE|BOT_CMD_MOVE|DMG_BUCKSHOT|DMG_HEADSHOT|HUD_LEFT_TOP|HUD_LEFT_BOT|HUD_FAR_LEFT|SPAWN_FINALE|STAGE_ESCAPE|ZOMBIE_WITCH|_floatsize_|SPAWN_FLAGS|DMG_STUMBLE|HUD_MID_TOP|HUD_MID_BOT|HUD_MID_BOX|HUD_SCORE_1|HUD_SCORE_2|HUD_SCORE_3|HUD_SCORE_4|LADDER_DOWN|SPAWNDIR_NE|SPAWNDIR_SE|SPAWNDIR_SW|SPAWNDIR_NW|STAGE_PANIC|STAGE_DELAY|STAGE_SETUP|ZOMBIE_TANK|_charsize_|DMG_BULLET|HUD_TICKER|IN_FORWARD|IN_ATTACK2|SPAWNDIR_N|SPAWNDIR_E|SPAWNDIR_S|SPAWNDIR_W|STAGE_TANK|STAGE_NONE|TIMER_STOP|ZSPAWN_MOB|_intsize_|_version_|DMG_BLAST|DMG_MELEE|IN_ATTACK|IN_CANCEL|IN_RELOAD|LADDER_UP|NAV_NORTH|NAV_SOUTH|TIMER_SET|RAND_MAX|DMG_BURN|IN_RIGHT|NAV_EAST|NAV_WEST|IN_JUMP|IN_DUCK|IN_BACK|IN_LEFT|IN_USE|PI)\\b"
+        },
+        {
+          "match": "\\b(?:HasConfigurableDifficultySetting|GetCurrentFlowDistanceForPlayer|RegisterScriptGameEventListener|ScriptDebugIterateKeysRecursive|GetAverageSurvivorFlowDistance|GetCurrentFlowPercentForPlayer|RegisterFunctionDocumentation|ScriptDebugRemoveWatchPattern|ScriptDebugDefaultWatchColor|TeleportPlayersToStartPoints|__CollectGameEventCallbacks|ScriptDebugRemoveTextFilter|ScriptedMode_CallNextUpdate|ScriptedMode_RemoveSlowPoll|GetFlowDistanceForPosition|HasPlayerControlledZombies|ScriptDebugAddWatchPattern|GetFlowPercentForPosition|GetScavengeItemsRemaining|ScriptedMode_RemoveUpdate|SetScavengeItemsRemaining|SpawnEntityGroupFromTable|__VScriptServerDebugHook|ScriptDebugAddTextFilter|ScriptDebugRemoveWatches|ScriptedMode_AddSlowPoll|SetFakeClientConVarValue|VSquirrel_OnReleaseScope|__CollectEventCallbacks|__RunGameEventCallbacks|ClearGameEventCallbacks|DebugDrawScreenTextLine|GetCharacterDisplayName|PlayerInstanceFromIndex|PrecacheEntityFromTable|RetrieveNativeSignature|ScriptDebugClearWatches|VSquirrel_OnCreateScope|GetPhysAngularVelocity|GetPlayerFromCharacter|ScriptDebugClearTraces|ScriptDebugDrawWatches|ScriptDebugIterateKeys|ScriptDebugRemoveTrace|ScriptDebugRemoveWatch|ScriptedMode_AddUpdate|CheckOrSetMapCallback|DebugDrawBoxDirection|FindRescueAreaTrigger|rr_GetResponseTargets|ScriptDebugAddWatches|CheckForSpecialStage|GetFunctionSignature|GetScavengeItemsGoal|ReapplyInfectedFlags|resurrectunreachable|rr_QueryBestResponse|ScriptDebugTextPrint|ScriptDebugTextTrace|SetScavengeItemsGoal|SpawnEntityFromTable|__RunEventCallbacks|GetDifficultyString|GetListenServerHost|GetPlayerFromUserID|rr_CommitAIResponse|rr_ProcessCriterion|ScriptDebugAddTrace|ScriptDebugAddWatch|ScriptDebugDumpKeys|ScriptDebugTextDraw|ScriptDebugTraceAll|SendToServerConsole|TimeToDisplayString|DebugDrawBoxAngles|DebugDrawLine_vCol|EmitAmbientSoundOn|ForceScavengeStart|ForceSurvivalStart|GetMaxFlowDistance|rr_AddDecisionRule|rr_ProcessResponse|ScriptDebugWatches|StopAmbientSoundOn|__ExecutePreSpawn|__ReplaceClosures|EmitSoundOnClient|EntIndexToHScript|IsDedicatedServer|IsMissionFinalMap|RotateOrientation|rr_CharacterSpeak|StageInfo_Execute|BeginScriptDebug|ClearSavedTables|ForceVersusStart|GetInfectedStats|GetSoundDuration|IsModelPrecached|IsSoundPrecached|rr_PlaySoundFile|AddToScriptHelp|DebugDrawCircle|DoIncludeScript|enabledebuginfo|FireScriptEvent|GetPhysVelocity|HUDManageTimers|rr_ApplyContext|rr_ProcessRules|ScriptDebugDraw|ScriptDebugHook|ScriptDebugText|seterrorhandler|Ticker_AddToHud|collectgarbage|ConnectOutputs|DebugDrawClear|DeepPrintTable|DoUniqueString|DuplicateTable|EndScriptDebug|RotatePosition|__FinishSpawn|AddThinkToEnt|compilestring|DebugDrawLine|DebugDrawText|FireGameEvent|getconsttable|GetDifficulty|GetFrameCount|GetModelIndex|getstackinfos|IncludeScript|MakeNamespace|PrecacheModel|PrecacheSound|SendToConsole|setconsttable|SpawnStartBox|Ticker_NewStr|DebugDrawBox|FileToString|getroottable|HUDReadTimer|HUDSetLayout|IsPlayerABot|PickupObject|RestoreTable|rr_EmitSound|rrDebugPrint|rrPrintTable|setroottable|StartAssault|StringToFile|UniqueString|__DumpScope|ClientPrint|CommandABot|EmitSoundOn|GetFriction|GetInvTable|InjectTable|RandomFloat|ScreenShake|ShowMessage|StopSoundOn|DumpObject|PrintTable|QueueSpeak|ReloadMOTD|RushVictim|ScreenFade|developer|DoEntFire|IsWeakref|LocalTime|newthread|RandomInt|realPrint|SaveTable|TraceLine|Document|DropFire|DropSpit|HUDPlace|EntFire|suspend|assert|Assert|callee|format|lstrip|printl|rstrip|ZSpawn|array|atan2|error|floor|log10|print|split|srand|strip|acos|asin|atan|ceil|fabs|rand|sqrt|Time|type|abs|cos|Ent|exp|log|Msg|pow|Say|sin|tan)\\b(?=\\s*\\()",
+          "name": "support.function.builtin.squirrel"
+        },
+        {
+          "name": "support.class.builtin.squirrel",
+          "match": "\\b(?:CScriptResponseCriteria|CPointScriptUseTarget|CBaseCombatCharacter|CScriptEntityOutputs|CPointScriptTemplate|CSimpleCallChainer|CInfoItemPosition|CEnvEntityMaker|CNetPropManager|CBaseAnimating|CPointTemplate|CTerrorPlayer|CTerrorWeapon|TerrorNavArea|CBaseTrigger|CCallChainer|CBaseEntity|AI_Response|CNavLadder|LateBinder|Quaternion|CBaseFlex|CDirector|CEntities|CNavMesh|Vector2D|Vector4D|Convars|Decider|regexp|Vector|QAngle)\\b"
+        },
+        {
+          "name": "support.variable.builtin.squirrel",
+          "match": "\\b(?:ScriptDebugDrawWatchesEnabled|ScriptDebugDefaultWatchColor|ScriptDebugDrawTextEnabled|ScriptDebugInDebugDraw|ScriptDebugTextFilters|ScriptDebugTextIndent|ScriptDebugTraceAllOn|ScriptEventCallbacks|GameEventCallbacks|ScriptDebugWatches|ScriptDebugTraces|ResponseCriteria|g_ClearoutTable|ScriptDebugText|DirectorScript|_PublishedHelp|EntityOutputs|Documentation|g_ModeScript|g_RoundState|print_indent|g_MapScript|Director|Entities|NetProps|Convars|NavMesh|g_rr)\\b"
+        }
+      ]
+    },
+    "function-call": {
+      "match": "([A-Za-z_]\\w*)\\s*(?=\\()",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.squirrel"
+        }
+      }
+    },
+    "property-access": {
+      "match": "(\\.|::)\\s*([A-Za-z_]\\w*)",
+      "captures": {
+        "1": {
+          "name": "punctuation.accessor.squirrel"
+        },
+        "2": {
+          "name": "variable.other.property.squirrel"
+        }
+      }
+    },
+    "operator": {
+      "patterns": [
+        {
+          "name": "keyword.operator.newslot.squirrel",
+          "match": "<-"
+        },
+        {
+          "name": "keyword.operator.comparison.squirrel",
+          "match": "<=>|===|!==|==|!=|<=|>=|<|>"
+        },
+        {
+          "name": "keyword.operator.logical.squirrel",
+          "match": "&&|\\|\\||!"
+        },
+        {
+          "name": "keyword.operator.assignment.squirrel",
+          "match": ">>>=|<<=|>>=|\\*=|/=|%=|\\+=|-=|&=|\\^=|\\|=|="
+        },
+        {
+          "name": "keyword.operator.arithmetic.squirrel",
+          "match": "\\+\\+|--|\\+|-|\\*|/|%"
+        },
+        {
+          "name": "keyword.operator.bitwise.squirrel",
+          "match": ">>>|<<|>>|&|\\||\\^|~"
+        },
+        {
+          "name": "keyword.operator.ternary.squirrel",
+          "match": "\\?|:"
+        },
+        {
+          "name": "keyword.operator.variadic.squirrel",
+          "match": "\\.\\.\\."
+        },
+        {
+          "name": "keyword.operator.attribute.squirrel",
+          "match": "</|/>"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.terminator.statement.squirrel",
+          "match": ";"
+        },
+        {
+          "name": "punctuation.separator.comma.squirrel",
+          "match": ","
+        },
+        {
+          "name": "punctuation.accessor.squirrel",
+          "match": "::|\\."
+        },
+        {
+          "name": "punctuation.section.braces.squirrel",
+          "match": "[{}]"
+        },
+        {
+          "name": "punctuation.section.brackets.squirrel",
+          "match": "[\\[\\]]"
+        },
+        {
+          "name": "punctuation.section.parens.squirrel",
+          "match": "[()]"
+        }
+      ]
+    },
+    "identifier": {
+      "patterns": [
+        {
+          "name": "constant.other.squirrel",
+          "match": "\\b[A-Z][A-Z0-9_]{2,}\\b"
+        },
+        {
+          "name": "variable.other.squirrel",
+          "match": "\\b[A-Za-z_]\\w*\\b"
+        }
+      ]
+    }
+  }
+}

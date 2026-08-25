@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "description": "Built-in type delegates of Squirrel 3.0.4, the interpreter embedded in Left 4 Dead 2.",
+    "source": "http://squirrel-lang.org/squirreldoc/stdlib/stdbuiltin.html"
+  },
+  "delegates": {
+    "string": [
+      { "name": "len", "returnType": "int", "params": [], "documentation": "Returns the length of the string." },
+      { "name": "tointeger", "returnType": "int", "params": [], "documentation": "Converts the string to an integer and returns it." },
+      { "name": "tofloat", "returnType": "float", "params": [], "documentation": "Converts the string to a float and returns it." },
+      { "name": "tostring", "returnType": "string", "params": [], "documentation": "Returns the string itself." },
+      { "name": "slice", "returnType": "string", "params": [{ "name": "start", "type": "int" }, { "name": "end", "type": "int", "optional": true }], "documentation": "Returns a section of the string. Negative indices count back from the end; `end` defaults to the string length." },
+      { "name": "find", "returnType": "int", "params": [{ "name": "substr", "type": "string" }, { "name": "startIndex", "type": "int", "optional": true }], "documentation": "Searches for a sub-string and returns the index of its first occurrence, or `null` if it is not found." },
+      { "name": "tolower", "returnType": "string", "params": [], "documentation": "Returns a lowercase copy of the string." },
+      { "name": "toupper", "returnType": "string", "params": [], "documentation": "Returns an uppercase copy of the string." },
+      { "name": "weakref", "returnType": "handle", "params": [], "documentation": "Returns a weak reference to the object." }
+    ],
+    "array": [
+      { "name": "len", "returnType": "int", "params": [], "documentation": "Returns the number of elements in the array." },
+      { "name": "append", "returnType": "array", "params": [{ "name": "value", "type": "any" }], "documentation": "Appends a value to the end of the array. Same as `push`." },
+      { "name": "push", "returnType": "void", "params": [{ "name": "value", "type": "any" }], "documentation": "Appends a value to the end of the array." },
+      { "name": "extend", "returnType": "array", "params": [{ "name": "other", "type": "array" }], "documentation": "Appends every element of `other` to this array." },
+      { "name": "pop", "returnType": "any", "params": [], "documentation": "Removes and returns the last element." },
+      { "name": "top", "returnType": "any", "params": [], "documentation": "Returns the last element without removing it." },
+      { "name": "insert", "returnType": "void", "params": [{ "name": "index", "type": "int" }, { "name": "value", "type": "any" }], "documentation": "Inserts a value at the given position, shifting later elements right." },
+      { "name": "remove", "returnType": "any", "params": [{ "name": "index", "type": "int" }], "documentation": "Removes the value at the given position and returns it." },
+      { "name": "resize", "returnType": "void", "params": [{ "name": "size", "type": "int" }, { "name": "fill", "type": "any", "optional": true }], "documentation": "Resizes the array, filling any new slots with `fill` (defaults to `null`)." },
+      { "name": "sort", "returnType": "void", "params": [{ "name": "compareFunc", "type": "function", "optional": true }], "documentation": "Sorts the array in place. The optional comparator must return a negative number, zero, or a positive number." },
+      { "name": "reverse", "returnType": "void", "params": [], "documentation": "Reverses the array in place." },
+      { "name": "slice", "returnType": "array", "params": [{ "name": "start", "type": "int" }, { "name": "end", "type": "int", "optional": true }], "documentation": "Returns a section of the array as a new array." },
+      { "name": "clear", "returnType": "void", "params": [], "documentation": "Removes every element." },
+      { "name": "map", "returnType": "array", "params": [{ "name": "func", "type": "function" }], "documentation": "Returns a new array holding the result of calling `func` on each element." },
+      { "name": "apply", "returnType": "void", "params": [{ "name": "func", "type": "function" }], "documentation": "Replaces each element in place with the result of calling `func` on it." },
+      { "name": "reduce", "returnType": "any", "params": [{ "name": "func", "type": "function" }], "documentation": "Folds the array to a single value by repeatedly calling `func(previous, current)`." },
+      { "name": "filter", "returnType": "array", "params": [{ "name": "func", "type": "function" }], "documentation": "Returns a new array with only the elements for which `func(index, value)` returns true." },
+      { "name": "find", "returnType": "int", "params": [{ "name": "value", "type": "any" }], "documentation": "Returns the index of the first element equal to `value`, or `null`." },
+      { "name": "tostring", "returnType": "string", "params": [], "documentation": "Returns `\"(array : pointer)\"`." },
+      { "name": "weakref", "returnType": "handle", "params": [], "documentation": "Returns a weak reference to the object." }
+    ],
+    "table": [
+      { "name": "len", "returnType": "int", "params": [], "documentation": "Returns the number of slots in the table." },
+      { "name": "rawget", "returnType": "any", "params": [{ "name": "key", "type": "any" }], "documentation": "Reads a slot without going through the delegation chain." },
+      { "name": "rawset", "returnType": "table", "params": [{ "name": "key", "type": "any" }, { "name": "value", "type": "any" }], "documentation": "Writes a slot without going through the delegation chain, creating it if needed." },
+      { "name": "rawdelete", "returnType": "any", "params": [{ "name": "key", "type": "any" }], "documentation": "Deletes a slot without going through the delegation chain and returns its value." },
+      { "name": "rawin", "returnType": "bool", "params": [{ "name": "key", "type": "any" }], "documentation": "Returns true if the slot exists on this table itself." },
+      { "name": "clear", "returnType": "void", "params": [], "documentation": "Removes every slot." },
+      { "name": "setdelegate", "returnType": "table", "params": [{ "name": "table", "type": "table" }], "documentation": "Sets the delegate of this table. Pass `null` to remove it." },
+      { "name": "getdelegate", "returnType": "table", "params": [], "documentation": "Returns the delegate of this table, or `null`." },
+      { "name": "filter", "returnType": "table", "params": [{ "name": "func", "type": "function" }], "documentation": "Returns a new table with only the slots for which `func(key, value)` returns true." },
+      { "name": "keys", "returnType": "array", "params": [], "documentation": "Returns an array of every key in the table." },
+      { "name": "values", "returnType": "array", "params": [], "documentation": "Returns an array of every value in the table." },
+      { "name": "tostring", "returnType": "string", "params": [], "documentation": "Returns `\"(table : pointer)\"`." },
+      { "name": "weakref", "returnType": "handle", "params": [], "documentation": "Returns a weak reference to the object." }
+    ],
+    "int": [
+      { "name": "tointeger", "returnType": "int", "params": [], "documentation": "Returns the value itself." },
+      { "name": "tofloat", "returnType": "float", "params": [], "documentation": "Converts the number to a float." },
+      { "name": "tostring", "returnType": "string", "params": [], "documentation": "Converts the number to its string representation." },
+      { "name": "tochar", "returnType": "string", "params": [], "documentation": "Returns a one-character string whose character code is this integer." },
+      { "name": "weakref", "returnType": "handle", "params": [], "documentation": "Returns a weak reference to the object." }
+    ],
+    "float": [
+      { "name": "tointeger", "returnType": "int", "params": [], "documentation": "Truncates the float to an integer." },
+      { "name": "tofloat", "returnType": "float", "params": [], "documentation": "Returns the value itself." },
+      { "name": "tostring", "returnType": "string", "params": [], "documentation": "Converts the number to its string representation." },
+      { "name": "tochar", "returnType": "string", "params": [], "documentation": "Returns a one-character string whose character code is this value." },
+      { "name": "weakref", "returnType": "handle", "params": [], "documentation": "Returns a weak reference to the object." }
+    ],
+    "bool": [
+      { "name": "tointeger", "returnType": "int", "params": [], "documentation": "Returns 1 for true and 0 for false." },
+      { "name": "tofloat", "returnType": "float", "params": [], "documentation": "Returns 1.0 for true and 0.0 for false." },
+      { "name": "tostring", "returnType": "string", "params": [], "documentation": "Returns `\"true\"` or `\"false\"`." },
+      { "name": "weakref", "returnType": "handle", "params": [], "documentation": "Returns a weak reference to the object." }
+    ],
+    "function": [
+      { "name": "call", "returnType": "any", "params": [{ "name": "_this", "type": "any" }, { "name": "...", "type": "any", "variadic": true }], "documentation": "Calls the function with `_this` as the environment object." },
+      { "name": "pcall", "returnType": "any", "params": [{ "name": "_this", "type": "any" }, { "name": "...", "type": "any", "variadic": true }], "documentation": "Like `call`, but swallows any error the function raises." },
+      { "name": "acall", "returnType": "any", "params": [{ "name": "argsArray", "type": "array" }], "documentation": "Calls the function with the arguments taken from an array; element 0 is the environment object." },
+      { "name": "pacall", "returnType": "any", "params": [{ "name": "argsArray", "type": "array" }], "documentation": "Like `acall`, but swallows any error the function raises." },
+      { "name": "bindenv", "returnType": "function", "params": [{ "name": "env", "type": "any" }], "documentation": "Returns a copy of the closure permanently bound to `env`. The binding is weak, so the closure stops working if `env` is collected." },
+      { "name": "getinfos", "returnType": "table", "params": [], "documentation": "Returns a table describing the closure: `native`, `name`, `src`, `parameters`, `varargs`, `defparams`." },
+      { "name": "weakref", "returnType": "handle", "params": [], "documentation": "Returns a weak reference to the object." }
+    ],
+    "class": [
+      { "name": "instance", "returnType": "handle", "params": [], "documentation": "Creates a new instance of the class without invoking the constructor." },
+      { "name": "getattributes", "returnType": "table", "params": [{ "name": "memberName", "type": "string" }], "documentation": "Returns the attributes of the given member, or of the class itself when passed `null`." },
+      { "name": "setattributes", "returnType": "table", "params": [{ "name": "memberName", "type": "string" }, { "name": "attributes", "type": "table" }], "documentation": "Sets the attributes of the given member and returns the previous ones." },
+      { "name": "rawin", "returnType": "bool", "params": [{ "name": "key", "type": "any" }], "documentation": "Returns true if the member exists on this class itself." },
+      { "name": "rawget", "returnType": "any", "params": [{ "name": "key", "type": "any" }], "documentation": "Reads a member without going through the delegation chain." },
+      { "name": "rawset", "returnType": "any", "params": [{ "name": "key", "type": "any" }, { "name": "value", "type": "any" }], "documentation": "Writes a member without going through the delegation chain." },
+      { "name": "newmember", "returnType": "void", "params": [{ "name": "key", "type": "any" }, { "name": "value", "type": "any" }, { "name": "attributes", "type": "table", "optional": true }, { "name": "isStatic", "type": "bool", "optional": true }], "documentation": "Adds a new member with optional attributes." },
+      { "name": "getbase", "returnType": "handle", "params": [], "documentation": "Returns the base class, or `null`." },
+      { "name": "weakref", "returnType": "handle", "params": [], "documentation": "Returns a weak reference to the object." }
+    ],
+    "instance": [
+      { "name": "getclass", "returnType": "handle", "params": [], "documentation": "Returns the class this instance was created from." },
+      { "name": "rawin", "returnType": "bool", "params": [{ "name": "key", "type": "any" }], "documentation": "Returns true if the member exists on this instance itself." },
+      { "name": "rawget", "returnType": "any", "params": [{ "name": "key", "type": "any" }], "documentation": "Reads a member without going through the delegation chain." },
+      { "name": "rawset", "returnType": "any", "params": [{ "name": "key", "type": "any" }, { "name": "value", "type": "any" }], "documentation": "Writes a member without going through the delegation chain." },
+      { "name": "tostring", "returnType": "string", "params": [], "documentation": "Returns `\"(instance : pointer)\"` unless the class overrides `_tostring`." },
+      { "name": "weakref", "returnType": "handle", "params": [], "documentation": "Returns a weak reference to the object." }
+    ],
+    "generator": [
+      { "name": "getstatus", "returnType": "string", "params": [], "documentation": "Returns `\"running\"`, `\"suspended\"`, or `\"dead\"`." },
+      { "name": "weakref", "returnType": "handle", "params": [], "documentation": "Returns a weak reference to the object." }
+    ],
+    "thread": [
+      { "name": "call", "returnType": "any", "params": [{ "name": "...", "type": "any", "variadic": true }], "documentation": "Starts the thread with the given parameters." },
+      { "name": "wakeup", "returnType": "any", "params": [{ "name": "wakeupValue", "type": "any", "optional": true }], "documentation": "Resumes the thread, making its pending `suspend()` return `wakeupValue`." },
+      { "name": "getstatus", "returnType": "string", "params": [], "documentation": "Returns `\"idle\"`, `\"running\"`, or `\"suspended\"`." },
+      { "name": "weakref", "returnType": "handle", "params": [], "documentation": "Returns a weak reference to the object." }
+    ],
+    "weakref": [
+      { "name": "ref", "returnType": "any", "params": [], "documentation": "Returns the object the weak reference points to." },
+      { "name": "weakref", "returnType": "handle", "params": [], "documentation": "Returns the weak reference itself." }
+    ]
+  },
+  "metamethods": [
+    { "name": "_add", "signature": "any _add(any other)", "documentation": "Overloads the `+` operator." },
+    { "name": "_sub", "signature": "any _sub(any other)", "documentation": "Overloads the `-` operator." },
+    { "name": "_mul", "signature": "any _mul(any other)", "documentation": "Overloads the `*` operator." },
+    { "name": "_div", "signature": "any _div(any other)", "documentation": "Overloads the `/` operator." },
+    { "name": "_modulo", "signature": "any _modulo(any other)", "documentation": "Overloads the `%` operator." },
+    { "name": "_unm", "signature": "any _unm()", "documentation": "Overloads unary minus." },
+    { "name": "_typeof", "signature": "string _typeof()", "documentation": "Overloads `typeof`." },
+    { "name": "_cmp", "signature": "int _cmp(any other)", "documentation": "Overloads comparison operators. Return -1, 0, or 1." },
+    { "name": "_call", "signature": "any _call(any _this, ...)", "documentation": "Invoked when the object is called like a function." },
+    { "name": "_cloned", "signature": "void _cloned(any original)", "documentation": "Invoked on a freshly cloned object." },
+    { "name": "_nexti", "signature": "any _nexti(any previousIndex)", "documentation": "Drives `foreach` over a custom object." },
+    { "name": "_tostring", "signature": "string _tostring()", "documentation": "Invoked by `print` and string concatenation." },
+    { "name": "_inherited", "signature": "void _inherited(table attributes)", "documentation": "Invoked when a class inherits from this one." },
+    { "name": "_newmember", "signature": "void _newmember(any index, any value, table attributes, bool isStatic)", "documentation": "Invoked while a class member is being declared." },
+    { "name": "_get", "signature": "any _get(any index)", "documentation": "Invoked when a slot that does not exist is read." },
+    { "name": "_set", "signature": "void _set(any index, any value)", "documentation": "Invoked when a slot that does not exist is written." },
+    { "name": "_newslot", "signature": "void _newslot(any key, any value)", "documentation": "Invoked when a new slot is created with `<-`." },
+    { "name": "_delslot", "signature": "void _delslot(any key)", "documentation": "Invoked when a slot is deleted." }
+  ]
+}
